@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Делай · Ежедневник</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f7f1;color:#203e34;font:16px system-ui,sans-serif}main{max-width:930px;margin:auto;padding:28px 20px}header,.row,nav,form,article{display:flex;align-items:center;gap:10px}header,.spread{justify-content:space-between}header{margin-bottom:28px}strong{font-size:24px;letter-spacing:-1px}strong i{display:inline-block;background:#24694e;border-radius:20px 2px;width:21px;height:24px;margin-right:8px;vertical-align:middle}button,input{font:inherit;color:inherit;border:1px solid #dce3db;background:white;border-radius:12px;padding:11px 15px;min-width:0}button{cursor:pointer;font-weight:550;font-size:14px}button:hover{filter:brightness(.94)}.active,.primary{background:#215c46;color:white;border-color:transparent}section{background:white;border:1px solid #e6e8df;border-radius:24px;padding:26px;margin-top:18px}.hero{position:relative;overflow:hidden;background:#dfeee1;border:none;padding:30px}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:48%}.info{position:relative;width:49%}small{font-size:13px;color:#60756c}h1{font-size:42px;letter-spacing:-2px;margin:9px 0}h2{font-size:23px;margin:0;letter-spacing:-.7px}progress{appearance:none;display:block;width:100%;height:10px;margin:8px 0 12px;border:0;border-radius:10px;overflow:hidden;background:#ffffffa8}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:#277455;border-radius:8px}progress::-moz-progress-bar{background:#277455}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:20px 0 25px}.week button{padding:10px 0 6px;background:#f6f7f3;border-color:transparent;font-size:13px}.week b{display:block;font-size:20px;margin-top:4px}.week .active{background:#215c46}.week .now{border-color:#438565}.week em{display:block;margin:4px auto 0;width:5px;height:5px;border-radius:50%}.dot{background:#efa35c}.icon{padding:8px 12px;font-size:18px}form{margin:20px 0;flex-wrap:wrap}#task{flex:1;min-width:140px}article{padding:15px 0;border-top:1px solid #edf0ea}article span{flex:1;overflow-wrap:anywhere;white-space:pre-wrap}article small{display:block;margin-top:4px}.done span{color:#87948b;text-decoration:line-through}article button{border:0;padding:7px;color:#61776d}article svg{width:18px;height:18px;display:block}.check{width:24px;height:24px;padding:0;border:2px solid #b6c8bc;border-radius:50%}.done .check{background:#277455;color:white;border-color:#277455}.empty{text-align:center;padding:32px 0;color:#61776d}.empty b{display:block;margin-bottom:6px;color:#294a3e}footer{text-align:center;margin:20px;color:#718279;font-size:13px}[hidden]{display:none!important}#warn{color:#a03923}dialog{border:none;border-radius:20px;color:inherit;max-width:95vw}dialog form{display:grid}dialog::backdrop{background:#163d3355}
+@media(max-width:640px){main{padding:18px 10px}section,.hero{padding:16px}header{margin-bottom:15px}nav,.row{gap:5px}button,input{padding:11px 9px}h2{font-size:18px}.week{gap:3px}.info{width:68%}.hero svg{width:35%;height:76%}.icon{padding:6px 9px}#due{order:3;width:100%}strong{font-size:21px}article{gap:6px}}
+
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;justify-content:center;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px #1835270a;border-top:1px solid #e6e8df;z-index:3}
+nav button{width:32%;max-width:230px;border:0;padding:7px 0;font-size:clamp(12px,3vw,14px)}
+nav svg{display:block;width:24px;height:24px;margin:0 auto 4px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#habitName{flex:1}
+#habits>div{margin-top:20px;padding-top:16px;border-top:1px solid #e6e8df}
+#habits .week{margin:12px 0}
+#habits .week button{padding:9px 0}
+#habits .week i{display:block;font: bold 16px system-ui;margin-top:4px}
+#habits b{overflow-wrap:anywhere}
+button:disabled{opacity:.42;cursor:default}
+.remove{border:none;padding:5px 8px;color:#75867e;font-size:20px}
+#range{font-size:14px}
+nav svg{margin:auto}nav button{padding:11px 0}
+textarea{font:inherit;color:inherit;resize:vertical;border:1px solid #dce3db;border-radius:12px;padding:10px 12px;width:100%;min-width:0;font-size:15px}
+#note{order:4;flex:0 0 100%}
+#edit{grid-template-columns:minmax(0,1fr);width:min(360px,80vw)}
+article small.note{font-size:14px;line-height:1.45}
+
+
+body{background:#f2eee4;color:#292b25}
+main{max-width:880px}
+header{margin-bottom:20px}
+strong,h1,h2,.week b,.empty b{font-family:Georgia,'Times New Roman',serif}
+strong{display:flex;align-items:center;gap:12px;font-size:32px;letter-spacing:-1px}
+small,.empty,article button,.remove,footer{color:#736957}
+#stamp{text-transform:capitalize}
+.hero{background:#202724;border-radius:12px;color:#fff4db;padding:26px 30px}
+.hero svg{width:59%;height:100%}
+.info{width:40%}
+#scope{font-size:12px;color:#ebcf99;text-transform:uppercase;letter-spacing:1.6px}
+h1{font-size:58px;font-weight:400;margin:6px 0}
+.hero small{color:#e6d9c0}
+progress{background:#515346;height:5px;margin:12px 0}
+progress::-webkit-progress-value{background:#edc783}
+progress::-moz-progress-bar{background:#edc783}
+section,dialog{border-radius:12px;background:#fffcf5;border:1px solid #ded5c3}
+button,input,textarea,article,#habits>div{border-color:#e1d8c6}
+button,input,textarea{border-radius:7px;background:#fffdf8}
+:focus-visible{outline:2px solid #a87a38;outline-offset:2px}
+.primary,.active,.week .active,.done .check{background:#752f29;color:#fff8e9}
+.week button{background:#f3eee3}
+.week .now{border-color:#ba914d}
+.dot{background:#ce9741}
+.check{border-color:#bcae93}
+.empty b{color:#463725;font-size:20px}
+.done span{color:#877e70}
+nav{bottom:calc(14px + env(safe-area-inset-bottom));width:min(310px,88vw);margin:auto;border-radius:12px;padding:6px;gap:4px;box-shadow:0 6px 24px #251d1230;border:1px solid #484738;background:#202724}
+nav button{background:transparent;color:#e8ddc6}
+nav button.active{background:#e5c38b;color:#292820}
+@media(max-width:640px){.hero{padding:18px 16px}.info{width:53%}.hero svg{width:62%;right:-6%}#scope{font-size:10px;letter-spacing:1px}#stamp{font-size:12px}strong{font-size:23px;gap:6px}h1{font-size:42px}header{padding:0 4px}.hero small{font-size:12px}}
+@media(max-width:640px){.hero svg{width:63%;right:0;mask-image:linear-gradient(transparent,#000 22%)}.info{width:45%}#scope{display:block;min-height:26px}.hero{padding:16px 12px}.hero small{white-space:nowrap}}
+</style>
+<main>
+<header><strong>Делай</strong><small id="stamp"></small></header>
+<div class="hero">
+<svg viewBox="0 0 500 242" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#656861"/><stop offset=".56" stop-color="#dab37b"/><stop offset="1" stop-color="#887055"/></linearGradient>
+<linearGradient id="mist"><stop stop-color="#202724"/><stop offset=".33" stop-color="#202724" stop-opacity="0"/></linearGradient>
+<path id="pine" d="M0 0l-9 24 5-2-10 19 8-3-12 21H18L6 38l8 3L4 22l5 2Z"/>
+<g id="tower"><path fill="#252924" d="M-9 0H9l2 46h-22Z"/><path fill="#393934" d="M-8 0h6v41h-8Z"/><path fill="#20241f" d="M-12 1L0-27 12 1Z"/><path stroke="#eec17c" stroke-width="2" d="M-4 9v6M4 23v5"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h500v242H0z"/>
+<circle cx="356" cy="85" r="52" fill="#f3d396"/>
+<path fill="#e1c59a" opacity=".5" d="M54 68l107-9 84 7-65 3zm204 17 75-6 69 5zm132-45 110-12v10z"/>
+<path fill="#797568" d="M0 135l101-66 37 26 33-14 40 34 65-48 54 44 45-14 40 16 59-52 26 20v161H0Z"/>
+<path fill="#c5b495" d="M235 97l41-30 30 25-32-14-6 9-5-4zM440 91l34-30 26 20-25-10z"/>
+<path fill="#565b50" d="M0 105l136 25 59-21 72 33 51-22 60 17 122-41v146H0Z"/>
+<path fill="#282d27" d="M304 144v-34h18V88h37V71h29v28h34v48Z"/>
+<use href="#tower" x="331" y="87"/><use href="#tower" x="365" y="62"/><use href="#tower" x="392" y="81"/><use href="#tower" x="413" y="99"/><use href="#tower" x="315" y="104"/>
+<path stroke="#282720" d="M365 40V12"/><path fill="#8d3026" d="M365 13q-13-5-32 2l9 3-8 5q16-7 31-2Z"/>
+<path fill="#343a30" d="M0 196L155 153 220 165 306 126 415 120 500 149V242H0Z"/>
+<path fill="#edbc72" d="M350 129v-10a6 6 0 0 1 12 0v10Z"/>
+<path fill="#202724" d="M0 125q127 64 236 61t264-55v111H0Z"/>
+<g fill="#202724"><use href="#pine" x="103" y="117"/><use href="#pine" x="128" y="139"/><use href="#pine" x="466" y="116"/><use href="#pine" x="488" y="91"/></g>
+<path fill="url(#mist)" d="M0 0h500v242H0Z"/>
+<path stroke="#353629" stroke-width="2" fill="none" d="M221 50q6-1 10 4 3-6 10-6m7-13q5 0 8 4 2-5 8-6"/>
+<polyline id="road" fill="none" stroke="#b19a70" stroke-linejoin="round" stroke-width="4"/>
+<polyline id="trail" fill="none" stroke="#ffdb8d" stroke-linejoin="round" stroke-width="4" pathLength="100"/>
+<g id="rider">
+<ellipse rx="15" ry="3" fill="#efcf86"/>
+<path fill="#141b1a" stroke="#e8ce95" stroke-width="1" d="M-10 0l5-23-4-10 6-6-2-10 6-5 7 6-2 10 6 7-3 12-4-1 4 20H3L0-14-4 0Z"/>
+<path fill="#ac4231" d="M3-38q-11 0-17 11l-15 17 12-2-6 6q14-3 20-10Z"/>
+<path fill="#c4b799" d="M-4-48l6-5 6 6H0l7 2-1 6-9-3Z"/>
+<path stroke="#eee0bf" stroke-width="2" d="M11-25l10 21m-15-17 10-5"/>
+</g></svg>
+<div class="info"><b id="scope"></b><h1 id="percent"></h1><progress max="100" id="bar" aria-label="Прогресс"></progress><small id="count"></small></div></div>
+<p id="warn" hidden>Не удалось сохранить данные. Проверьте доступ к хранилищу браузера.</p>
+<section id="agenda">
+<div class="row spread"><h2 id="heading"></h2><div class="row" id="controls"><button class="icon" id="prev" aria-label="Предыдущая неделя">‹</button><button id="today">Сегодня</button><button class="icon" id="next" aria-label="Следующая неделя">›</button></div></div>
+<div class="week" id="week"></div>
+<form id="add"><input id="task" required maxlength="500" placeholder="Новая задача" aria-label="Название"><textarea aria-label="Заметка" placeholder="Заметка (необязательно)" rows="1" id="note"></textarea><input type="date" id="due" required aria-label="Дата плана"><button class="primary">+ Добавить</button></form>
+<div id="list"></div></section>
+<section id="tracker" hidden>
+<h2>Обеты и привычки</h2>
+<form id="newHabit"><input id="habitName" aria-label="Новая привычка" placeholder="Например, читать 20 минут" required maxlength="120"><button class="primary">+ Добавить</button></form>
+<div class="row spread"><b id="range"></b><div class="row"><button id="back" class="icon" aria-label="Неделей раньше">‹</button><button id="current">Сегодня</button><button id="forward" class="icon" aria-label="Неделей позже">›</button></div></div>
+<div id="habits"></div>
+</section>
+<nav aria-label="Разделы"><button id="daily" title="Ежедневный" aria-label="Ежедневный"><svg aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 15l3 3 5-5"/></svg></button><button id="future" title="Планы" aria-label="Планы"><svg aria-hidden="true"><path d="M5 22V3q4-2 8 0t7 0v11q-3 2-7 0t-8 0"/></svg></button><button id="progress" title="Прогресс" aria-label="Прогресс"><svg aria-hidden="true"><path d="M4 20v-6m8 6V4m8 16V9"/></svg></button></nav>
+<footer>Данные хранятся в этом браузере на вашем устройстве</footer>
+</main>
+<dialog id="modal"><form id="edit"><h2>Изменить задачу</h2><input id="nameEdit" required maxlength="500" aria-label="Задача"><textarea aria-label="Заметка" placeholder="Заметка (необязательно)" rows="3" id="noteEdit"></textarea><input id="dateEdit" type="date" required aria-label="Дата"><div class="row"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id), key='ritm.tasks.v1'
+function iso(d){return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const now=()=>iso(new Date()), date=s=>new Date(s+'T12:00:00'), shift=(s,n)=>{let d=date(s);d.setDate(d.getDate()+n);return iso(d)}, label=s=>date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:s.slice(0,4)!=now().slice(0,4)?'numeric':undefined})
+let day=now(),plans=false,tasks=[],editing
+try{tasks=JSON.parse(localStorage.getItem(key)||'[]')}catch{$('warn').hidden=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(tasks));$('warn').hidden=true}catch{$('warn').hidden=false}render()}
+function button(title,action,cls=''){let b=document.createElement('button');b.title=title;b.setAttribute('aria-label',title);b.className=cls;b.onclick=action;return b}
+function select(s){day=s;plans=false;render()}
+function journey(p){
+const route=[[155,222],[240,211],[319,205],[350,193],[324,182],[271,175],[265,163],[281,155],[340,150],[366,140],[356,127]]
+let points=route.join(' ')
+$('road').setAttribute('points',points)
+$('trail').setAttribute('points',points)
+$('trail').setAttribute('stroke-dasharray',p+' 100')
+let k=Math.min(9,Math.floor(p/10)),f=p/10-k
+let xy=route[k].map((v,i)=>v+(route[k+1][i]-v)*f)
+$('rider').setAttribute('transform','translate('+xy+') scale(.84)')
+}
+function render(){
+$('stamp').textContent=date(now()).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'})
+$('agenda').hidden=tracking
+$('tracker').hidden=!tracking
+$('progress').classList.toggle('active',tracking)
+$('daily').classList.toggle('active',false)
+$('future').classList.toggle('active',false)
+if(tracking)return drawHabits()
+$('daily').classList.toggle('active',!plans);$('future').classList.toggle('active',plans)
+$('controls').hidden=$('week').hidden=plans
+$('due').hidden=$('due').disabled=!plans
+$('task').placeholder=plans?'Что запланировать?':'Новая задача'
+$('heading').textContent=plans?'Планы похода':(day===now()?'Сегодня, ':'')+label(day)
+$('scope').textContent=plans?'Цели похода':'Путь за день'
+let start=shift(day,-((date(day).getDay()+6)%7))
+$('week').replaceChildren()
+for(let i=0;i<7;i++){
+let s=shift(start,i),b=button(label(s),()=>select(s),(s===day?'active ':'')+(s===now()?'now':''))
+b.innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]+'<b>'+date(s).getDate()+'</b><em class="'+(tasks.some(t=>t.date===s&&!t.done)?'dot':'')+'"></em>'
+$('week').append(b)}
+let items=tasks.filter(t=>plans?t.date>now():t.date===day).sort((a,b)=>a.date.localeCompare(b.date)||a.done-b.done)
+let n=items.filter(t=>t.done).length,p=items.length?Math.round(n/items.length*100):0
+$('percent').textContent=p+'%';journey(p);$('bar').value=p;$('count').textContent='Выполнено '+n+' из '+items.length
+$('list').replaceChildren()
+if(!items.length)$('list').innerHTML=plans?'<div class="empty"><b>Планов пока нет</b>Выберите дату и добавьте первый план.</div>':'<div class="empty"><b>На этот день дел нет</b>Добавьте задачу в поле выше.</div>'
+for(let t of items){
+let a=document.createElement('article'),span=document.createElement('span')
+a.className=t.done?'done':''
+let c=button(t.done?'Вернуть в работу':'Выполнить',()=>{t.done=!t.done;save()},'check')
+c.textContent=t.done?'✓':''
+span.textContent=t.text
+if(t.note){let note=document.createElement('small');note.className='note';note.textContent=t.note;span.append(note)}
+if(plans){let d=document.createElement('small');d.textContent=label(t.date);span.append(d)}
+let e=button('Изменить или перенести',()=>{editing=t;$('noteEdit').value=t.note||'';$('nameEdit').value=t.text;$('dateEdit').value=t.date;$('modal').showModal()}),r=button('Удалить',()=>{if(confirm('Удалить задачу «'+t.text+'»?')){tasks=tasks.filter(x=>x!==t);save()}})
+const icon=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+e.innerHTML=icon('M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4');r.innerHTML=icon('M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7')
+a.append(c,span,e,r);$('list').append(a)}}
+$('daily').onclick=()=>{tracking=false;select(day)}
+$('future').onclick=()=>{tracking=false;plans=true;$('due').min=$('due').value=shift(now(),1);render()}
+$('today').onclick=()=>select(now())
+$('prev').onclick=()=>select(shift(day,-7))
+$('next').onclick=()=>select(shift(day,7))
+$('add').onsubmit=e=>{e.preventDefault();let text=$('task').value.trim();if(!text)return;tasks.push({text,note:$('note').value.trim(),date:plans?$('due').value:day,done:false});$('note').value='';$('task').value='';save();$('task').focus()}
+$('cancel').onclick=()=>$('modal').close()
+$('edit').onsubmit=e=>{e.preventDefault();let text=$('nameEdit').value.trim();if(!text)return;editing.text=text;editing.note=$('noteEdit').value.trim();editing.date=$('dateEdit').value;if(!plans||editing.date<=now()){plans=false;day=editing.date}$('modal').close();save()}
+let tracking=false, habits=[],offset=0,lastDay=now()
+const habitKey='ritm.habits.v1'
+try{habits=JSON.parse(localStorage.getItem(habitKey)||'[]')}catch{$('warn').hidden=false}
+function saveHabits(){
+try{localStorage.setItem(habitKey,JSON.stringify(habits))}catch{$('warn').hidden=false}
+drawHabits()
+}
+$('progress').onclick=()=>{tracking=true;offset=0;render()}
+$('back').onclick=()=>{offset-=7;drawHabits()}
+$('forward').onclick=()=>{offset=Math.min(0,offset+7);drawHabits()}
+$('current').onclick=()=>{offset=0;drawHabits()}
+$('newHabit').onsubmit=e=>{
+e.preventDefault()
+let text=$('habitName').value.trim()
+if(!text)return
+habits.unshift({text,days:[]})
+$('habitName').value=''
+offset=0
+saveHabits()
+}
+function drawHabits(){
+let today=now(),start=shift(today,offset-(date(today).getDay()+6)%7)
+let n=habits.filter(h=>h.days.includes(today)).length,p=habits.length?Math.round(n*100/habits.length):0
+$('scope').textContent='Обеты на сегодня'
+journey(p);$('bar').value=p;$('percent').textContent=p+'%'
+$('count').textContent='Выполнено '+n+' из '+habits.length
+let short=s=>date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:s.slice(0,4)!=today.slice(0,4)?'2-digit':undefined})
+$('range').textContent=short(start)+' – '+short(shift(start,6))
+$('forward').disabled=offset===0
+$('habits').replaceChildren()
+if(!habits.length)$('habits').innerHTML='<div class="empty"><b>С чего начнём?</b>Добавьте привычку один раз, а затем отмечайте каждый день нажатием на дату.</div>'
+for(let h of habits){
+let box=document.createElement('div'),row=document.createElement('div'),title=document.createElement('b'),grid=document.createElement('div'),stats=document.createElement('small')
+row.className='row spread';grid.className='week';title.textContent=h.text
+let remove=button('Удалить привычку и историю',()=>{if(confirm('Удалить привычку «'+h.text+'» и все её отметки?')){habits=habits.filter(x=>x!==h);saveHabits()}},'remove')
+remove.textContent='×';row.append(title,remove)
+let days=new Set(h.days),streak=0,weekly=0
+for(let d=days.has(today)?today:shift(today,-1);days.has(d);d=shift(d,-1))streak++
+for(let i=0;i<7;i++){
+let d=shift(start,i),checked=days.has(d)
+if(checked)weekly++
+let b=button(h.text+' · '+label(d),()=>{
+if(d>now())return
+h.days=checked?h.days.filter(x=>x!==d):[...h.days,d]
+saveHabits()
+},(checked?'active ':'')+(d===today?'now':''))
+b.disabled=d>today;b.setAttribute('aria-pressed',String(checked))
+b.innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]+'<b>'+date(d).getDate()+'</b><i>'+(checked?'✓':d>today?'–':'○')+'</i>'
+grid.append(b)
+}
+stats.textContent='За неделю '+weekly+' из 7 · Текущая серия '+streak+' дн.'
+box.append(row,grid,stats);$('habits').append(box)
+}
+} setInterval(()=>{if(lastDay!==now()){if(day===lastDay)day=now();lastDay=now();if(tracking||plans||day===lastDay)render()}},15000)
+render()
+</script></html>
